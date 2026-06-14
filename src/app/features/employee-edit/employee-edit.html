@@ -1,0 +1,64 @@
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+  <div class="container-fluid">
+    <div class="row mb-3">
+      <div class="col-md-12 text-center">
+        <i class="pi pi-user" style="font-size: 3rem"> </i>
+
+        <h4 class="mt-2">Employee Details</h4>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold"> Employee Name </label>
+
+        <input
+          type="text"
+          formControlName="name"
+          class="form-control"
+          placeholder="Enter Employee Name"
+        />
+
+        @if (employeeForm.get('name')?.invalid && employeeForm.get('name')?.touched) {
+          <small class="text-danger"> Name is required </small>
+        }
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold"> Department </label>
+
+        <input
+          type="text"
+          formControlName="department"
+          class="form-control"
+          placeholder="Enter Department"
+        />
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold"> Salary </label>
+
+        <input
+          type="number"
+          formControlName="salary"
+          class="form-control"
+          placeholder="Enter Salary"
+        />
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-md-12 text-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="cancelEdit()">Cancel</button>
+
+        <button type="submit" class="btn btn-primary" [disabled]="employeeForm.invalid">
+          Save Employee
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

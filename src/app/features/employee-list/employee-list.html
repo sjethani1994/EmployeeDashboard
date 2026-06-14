@@ -1,0 +1,77 @@
+<p-table
+  [value]="employees"
+  [columns]="cols"
+  [(selection)]="selectedEmployees"
+  dataKey="id"
+  [paginator]="true"
+  [rows]="rows"
+  [first]="first"
+  [rowsPerPageOptions]="[25, 50, 100]"
+  [showCurrentPageReport]="true"
+  currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+  [tableStyle]="{ 'min-width': '50rem' }"
+  showGridlines
+  (onPage)="pageChange($event)"
+>
+  <!-- Header -->
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th style="width: 4rem">
+        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+      </th>
+
+      <th *ngFor="let col of columns" [pSortableColumn]="col.field">
+        {{ col.header }}
+        <p-sortIcon [field]="col.field"></p-sortIcon>
+      </th>
+
+      <th style="width: 10rem">Actions</th>
+    </tr>
+  </ng-template>
+
+  <!-- Body -->
+  <ng-template pTemplate="body" let-employee let-columns="columns">
+    <tr>
+      <td>
+        <p-tableCheckbox [value]="employee"> </p-tableCheckbox>
+      </td>
+
+      <td *ngFor="let col of columns">
+        {{ employee[col.field] }}
+      </td>
+
+      <td class="text-center">
+        <i
+          class="pi pi-eye me-3"
+          style="cursor: pointer"
+          title="View"
+          (click)="viewEmployee(employee)"
+        >
+        </i>
+
+        <i
+          class="pi pi-pencil me-3"
+          style="cursor: pointer"
+          title="Edit"
+          (click)="editEmployee(employee)"
+        >
+        </i>
+
+        <i
+          class="pi pi-trash"
+          style="cursor: pointer"
+          title="Delete"
+          (click)="deleteEmployee(employee)"
+        >
+        </i>
+      </td>
+    </tr>
+  </ng-template>
+
+  <!-- Empty Message -->
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td [attr.colspan]="cols.length + 2">No Employees Found</td>
+    </tr>
+  </ng-template>
+</p-table>

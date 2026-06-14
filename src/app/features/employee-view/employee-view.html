@@ -1,0 +1,31 @@
+<div class="card p-4" *ngIf="employee">
+  <div class="row mb-3">
+    <div class="col-4 fw-bold">Employee ID</div>
+
+    <div class="col-8">
+      {{ employee.id }}
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-4 fw-bold">Name</div>
+
+    <div class="col-8">
+      {{ employee.name }}
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-4 fw-bold">Department</div>
+
+    <div class="col-8">
+      <p-tag [value]="employee.department" severity="info"> </p-tag>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-4 fw-bold">Salary</div>
+
+    <div class="col-8">₹ {{ employee.salary | number }}</div>
+  </div>
+</div>

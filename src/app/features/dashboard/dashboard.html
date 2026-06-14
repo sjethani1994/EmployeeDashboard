@@ -1,0 +1,36 @@
+<div class="card p-4">
+  <app-employee-list
+    [employees]="employees"
+    (view)="viewEmployee($event)"
+    (edit)="editEmployee($event)"
+    (delete)="deleteEmployee($event)"
+  >
+  </app-employee-list>
+
+  <p-dialog
+    header="View Employee Details"
+    [(visible)]="displayDialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '40rem' }"
+  >
+    <app-employee-view [employee]="selectedEmployee"> </app-employee-view>
+  </p-dialog>
+
+  <p-dialog
+    header="Edit Employee Details"
+    [(visible)]="displayEditDialog"
+    [modal]="true"
+    [draggable]="false"
+    [resizable]="false"
+    [style]="{ width: '40rem' }"
+  >
+    <app-employee-edit
+      [employee]="selectedEmployee"
+      (closeDialog)="closeEditDialog()"
+      (saveEmployee)="saveEmployee($event)"
+    >
+    </app-employee-edit>
+  </p-dialog>
+</div>
